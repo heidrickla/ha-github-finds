@@ -17,7 +17,7 @@ test("armed delete survives filter and tag rerenders and sends once", async () =
     };
     return node;
   }
-  for (const id of ["theme", "foot", "list", "tags", "filter", "shown-count", "total-count"]) elements.set(id, element("div"));
+  for (const id of ["foot", "list", "tags", "filter", "shown-count", "total-count"]) elements.set(id, element("div"));
   const document = {
     documentElement: element("html"),
     getElementById(id) { return elements.get(id); },
@@ -57,4 +57,15 @@ test("armed delete survives filter and tag rerenders and sends once", async () =
   await Promise.resolve();
   assert.equal(elements.get("list").children[0].className, "empty");
   assert.equal(elements.get("shown-count").textContent, "0");
+});
+
+test("the page links the vendored airgap theme ahead of its own styles", () => {
+  const read = (name) => fs.readFileSync(require("node:path").join(__dirname, name), "utf8");
+  const html = read("index.html");
+  assert.ok(html.indexOf('href="airgap-theme/theme.css"') >= 0);
+  assert.ok(html.indexOf('href="airgap-theme/theme.css"') < html.indexOf('href="style.css"'));
+  assert.ok(html.includes('src="airgap-theme/theme.js"') && html.includes("data-theme-toggle"));
+  for (const name of ["theme.css", "theme.js"]) {
+    assert.ok(read(`airgap-theme/${name}`).startsWith("/* airgap-theme 1."), name);
+  }
 });

@@ -51,10 +51,12 @@ Discovery, the list file and the optional command-line tool are described in [DO
 | `github_finds/finds/src/lib.rs` | The link model, the rules an entry must pass, and the server's routes. |
 | `github_finds/finds/src/discover.rs` | Daily discovery: the search, candidate filter, the stars or model verdict, selection and merge. |
 | `github_finds/finds/src/main.rs` | `serve` with the daily discovery thread; `discover` for one run now; `add`, `list`, `remove` over SSH. |
-| `github_finds/finds/src/web/` | The page, embedded in the binary. |
+| `github_finds/finds/src/web/` | The page, embedded in the binary, with the shared airgap theme vendored in `airgap-theme/`. |
 | `tools/deploy.sh` | Copies the add-on to a host's `/local_apps` as a local add-on (`HA_SSH=user@host`). |
 
 `add`, `list` and `remove` take the SSH host from `--host` or `GITHUB_FINDS_HOST`, with `--key`, `--ssh-port` and `--dir` or their variables; root on the host needs no sudo. The flags and variables are in the table under [Adding finds from a workstation](github_finds/DOCS.md#adding-finds-from-a-workstation).
+
+The theme is vendored from airgap-theme with `theme-sync copy github_finds/finds/src/web/airgap-theme`; `theme-sync check github_finds/finds/src/web/airgap-theme` confirms the copy matches the pinned version.
 
 Gates, from `github_finds/finds`:
 
@@ -63,6 +65,8 @@ cargo fmt --check
 cargo clippy --locked --all-targets -- -D warnings
 cargo nextest run --locked
 cargo deny check
+node --test src/web/app.test.js
+theme-sync check src/web/airgap-theme
 ```
 
 CI runs these, frenck's app linter, yamllint, hadolint and an image build for amd64 and aarch64 that starts the image and waits for its health check.

@@ -4,25 +4,30 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GitHub Finds</title>
+<link rel="stylesheet" href="airgap-theme/theme.css">
 <link rel="stylesheet" href="style.css">
+<script src="airgap-theme/theme.js"></script>
 </head>
 <body>
-<header>
-  <div class="brand"><span class="brandmark" aria-hidden="true">GF</span><strong>GitHub Finds</strong></div>
+<div class="wrap">
+<header class="header">
+  <div class="logo"><div><b>GITHUB FINDS</b><span>CURATED DISCOVERY</span></div></div>
+  <div class="spacer"></div>
   <div class="controls">
     <input id="filter" type="search" placeholder="Filter" autocomplete="off" aria-label="Filter">
-    <button id="theme" type="button" aria-label="Toggle theme">Light</button>
+    <button id="theme" class="ghost" type="button" aria-label="Toggle theme" data-theme-toggle>Light / dark</button>
   </div>
 </header>
-<section class="hero" aria-label="Finds overview">
-  <div><p class="eyebrow">CURATED DISCOVERY</p><h1>Projects worth a closer look.</h1>
-    <p class="tagline">A focused reading list of GitHub projects picked for you.</p></div>
+<section class="hero card" aria-label="Finds overview">
+  <div><h1>Projects worth a closer look.</h1>
+    <p class="tagline dim">A focused reading list of GitHub projects picked for you.</p></div>
   <div class="count"><strong id="shown-count">—</strong><span id="total-count">finds</span></div>
 </section>
 <div class="section-label"><h2>Explore finds</h2><span>Filter by topic or search above</span></div>
-<nav id="tags" aria-label="Tags"></nav>
-<main id="list" aria-live="polite"></main>
-<footer id="foot"></footer>
+<nav id="tags" class="chips" aria-label="Tags"></nav>
+<main id="list" class="grid-auto" aria-live="polite"></main>
+<footer id="foot" class="dim"></footer>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

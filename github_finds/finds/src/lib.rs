@@ -13,6 +13,8 @@ pub const GITHUB: &str = "https://github.com/";
 const INDEX: &str = include_str!("web/index.html");
 const APP: &str = include_str!("web/app.js");
 const STYLE: &str = include_str!("web/style.css");
+const THEME_CSS: &str = include_str!("web/airgap-theme/theme.css");
+const THEME_JS: &str = include_str!("web/airgap-theme/theme.js");
 /// Home Assistant's ingress proxy, the one source allowed to delete a find.
 pub const INGRESS: IpAddr = IpAddr::V4(Ipv4Addr::new(172, 30, 32, 2));
 /// The most a delete request's body may hold.
@@ -232,6 +234,8 @@ pub fn respond(path: &str, file: Option<&str>, discovery: &str, can_remove: bool
         "/" | "/index.html" => reply(200, "text/html; charset=utf-8", INDEX),
         "/app.js" => reply(200, "text/javascript; charset=utf-8", APP),
         "/style.css" => reply(200, "text/css; charset=utf-8", STYLE),
+        "/airgap-theme/theme.css" => reply(200, "text/css; charset=utf-8", THEME_CSS),
+        "/airgap-theme/theme.js" => reply(200, "text/javascript; charset=utf-8", THEME_JS),
         "/healthz" => reply(200, "text/plain; charset=utf-8", "ok"),
         "/links.json" => {
             let (links, notes) = file.map(parse).unwrap_or_default();
@@ -534,9 +538,28 @@ mod tests {
             respond("/style.css", None, "", false).content_type,
             "text/css; charset=utf-8"
         );
-        assert!(respond("/style.css", None, "", false).body.contains("--bg"));
+        assert!(
+            respond("/style.css", None, "", false)
+                .body
+                .contains("--sp-")
+        );
+        for (path, ctype) in [
+            ("/airgap-theme/theme.css", "text/css; charset=utf-8"),
+            ("/airgap-theme/theme.js", "text/javascript; charset=utf-8"),
+        ] {
+            let served = respond(path, None, "", false);
+            assert_eq!(served.content_type, ctype);
+            assert!(served.body.starts_with("/* airgap-theme 1."), "{path}");
+        }
         assert_eq!(respond("/", None, "", false).status, 200);
-        assert!(respond("/", None, "", false).body.contains("<html"));
+        let page = respond("/", None, "", false).body;
+        assert!(page.contains("<html"));
+        // The theme loads ahead of the page's own styles so the page's rules can place it.
+        let theme = page.find(r#"href="airgap-theme/theme.css""#).unwrap();
+        assert!(theme < page.find(r#"href="style.css""#).unwrap());
+        assert!(
+            page.contains(r#"src="airgap-theme/theme.js""#) && page.contains("data-theme-toggle")
+        );
         assert_eq!(respond("/healthz", None, "", false).body, "ok");
         assert_eq!(respond("/nope", None, "", false).status, 404);
         assert_eq!(respond("/../etc/passwd", None, "", false).status, 404);

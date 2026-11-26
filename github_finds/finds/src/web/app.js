@@ -12,16 +12,6 @@ let seen = null;
 try { seen = new Set(JSON.parse(store.get("finds.seen") || "null")); } catch { seen = null; }
 const firstVisit = store.get("finds.seen") === null;
 
-function theme(t) {
-  document.documentElement.dataset.theme = t;
-  document.getElementById("theme").textContent = t === "dark" ? "Light" : "Dark";
-  store.set("finds.theme", t);
-}
-theme(store.get("finds.theme") || "dark");
-document.getElementById("theme").addEventListener("click", () => {
-  theme(document.documentElement.dataset.theme === "dark" ? "light" : "dark");
-});
-
 function el(tag, cls, text) {
   const n = document.createElement(tag);
   if (cls) n.className = cls;
@@ -47,12 +37,12 @@ function foot(error) {
   const f = document.getElementById("foot");
   const counts = state.links.length + " finds" + (state.leftOut ? ", " + state.leftOut + " entries left out of the file" : "");
   f.replaceChildren(counts + (state.discovery ? ". " + state.discovery : ""));
-  if (error) f.append(el("p", "error", error));
+  if (error) f.append(el("p", "banner error", error));
 }
 
 // The first click arms the button for 4 s; a second click within that deletes the find.
 function trash(l) {
-  const b = el("button", "trash");
+  const b = el("button", "trash ghost");
   b.type = "button";
   const deleting = deletes.get(l.url);
   const armed = deleting && deleting.until > Date.now();
@@ -97,7 +87,7 @@ function trash(l) {
 }
 
 function card(l) {
-  const a = el("article", state.canRemove ? "removable" : "");
+  const a = el("article", state.canRemove ? "tile removable" : "tile");
   const title = el("a", "title", l.title);
   title.href = l.url;
   title.rel = "noopener noreferrer";
@@ -106,7 +96,7 @@ function card(l) {
   a.append(title, el("p", "why", l.why));
   if (l.summary) a.append(el("p", "summary", l.summary));
   const meta = el("div", "meta");
-  if (!firstVisit && seen && !seen.has(l.url)) meta.append(el("span", "new", "new"));
+  if (!firstVisit && seen && !seen.has(l.url)) meta.append(el("span", "badge ok", "new"));
   if (l.language) meta.append(el("span", "", l.language));
   if (l.stars !== undefined) meta.append(el("span", "", "★ " + l.stars.toLocaleString()));
   if (l.pushed) meta.append(el("span", "", "pushed " + l.pushed));
@@ -114,7 +104,7 @@ function card(l) {
   a.append(meta);
   if (l.tags && l.tags.length) {
     const t = el("div", "tags");
-    l.tags.forEach((x) => t.append(el("span", "", x)));
+    l.tags.forEach((x) => t.append(el("span", "badge unk", x)));
     a.append(t);
   }
   if (state.canRemove) a.append(trash(l));
@@ -134,7 +124,7 @@ function render() {
   const tags = document.getElementById("tags");
   const all = [...new Set(state.links.flatMap((l) => l.tags || []))].sort();
   tags.replaceChildren(...all.map((t) => {
-    const c = el("button", "chip" + (t === state.tag ? " on" : ""), t);
+    const c = el("button", t === state.tag ? "on" : "", t);
     c.type = "button";
     c.addEventListener("click", () => { state.tag = state.tag === t ? null : t; render(); });
     return c;
