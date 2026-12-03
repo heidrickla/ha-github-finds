@@ -1,14 +1,10 @@
 # GitHub Finds
 
-A Home Assistant add-on that finds new GitHub projects for your setup once a day and shows them on one page in the sidebar: name, why it was picked, description, language, stars, last push and tags. With no options it adds the most starred new projects for a set of Home Assistant topics; point it at a local model (Ollama or any OpenAI-compatible server) and the model judges each project against your setup instead.
+A Home Assistant add-on that finds new GitHub projects for your setup once a day and shows them on one page in the sidebar.
 
-## Screenshots
+![GitHub Finds in dark mode: six example finds, two marked new, each with a trashcan](docs/images/finds.png)
 
-![GitHub Finds dashboard with an example six-project reading list](docs/images/finds.png)
-
-The screenshot uses illustrative project notes in a local read-only `serve` session. [See a filtered view](docs/images/finds-filtered.png) and [the phone layout](docs/images/finds-mobile.png).
-
-Each card shows why the project was picked, its description, language, stars, last push and tags. In the sidebar a trashcan in each card's corner deletes a find you no longer want, and discovery does not suggest it again.
+The screenshots use illustrative example projects in a local `serve` session. More views: [filtered by a tag](docs/images/finds-filtered.png) and [the phone layout](docs/images/finds-mobile.png).
 
 ## Install
 
@@ -17,18 +13,41 @@ Each card shows why the project was picked, its description, language, stars, la
 [![Open the GitHub Finds add-on in your Home Assistant](https://my.home-assistant.io/badges/supervisor_addon.svg)](https://my.home-assistant.io/redirect/supervisor_addon/?addon=75df1782_github_finds&repository_url=https%3A%2F%2Fgithub.com%2Fheidrickla%2Fha-github-finds)
 
 1. Select the first button to add this repository, then the second to open the add-on.
-2. Select Install, then Start. Nothing needs to be typed.
+2. Select Install, then Start. You type nothing.
 
-The add-on runs on amd64 and aarch64 (Raspberry Pi 4 and 5, Home Assistant Green and Yellow).
+Or add `https://github.com/heidrickla/ha-github-finds` in Settings > Add-ons > Add-on Store, under the top-right menu > Repositories.
 
-## Setup
+## First run
 
-1. Open Finds in the sidebar. The first search runs two minutes after the start.
-2. Optional: set `router` to a local model's OpenAI-compatible URL to have it judge each project, and `interests` to describe your setup.
+1. Start the add-on and open Finds in the sidebar.
+2. About two minutes after the start the first search runs: one GitHub search per topic, 7 s apart.
+3. Reload the page. Up to three new projects appear as cards, and the footer reads: "Daily discovery adds the most starred new projects. Set a router in the add-on's options to have a model judge them instead."
 
-The page's footer and the add-on's log say what discovery does with the current options.
+If no cards appear, the add-on's Log tab has one line per run saying what it searched, judged and added, or why it stopped.
 
-The finds list is `links.json` in the add-on's config folder, which the add-on maps as `app_config`, so the File editor, Samba and SSH add-ons can reach it. The image has a Docker health check on `/healthz`.
+## Requirements
+
+| Need | Detail |
+|---|---|
+| Home Assistant | OS or Supervised, so the Supervisor can install add-ons. |
+| Architecture | amd64 or aarch64 (Raspberry Pi 4 and 5, Home Assistant Green and Yellow). |
+| Network | Outbound HTTPS to `api.github.com`. No GitHub account or token. |
+| First install | The Supervisor builds the image from source, which pulls the Rust build image once and takes a few minutes. |
+| Optional | A local model on any OpenAI-compatible server (Ollama, llama.cpp, vLLM, LocalAI) to judge each project. |
+
+## Features
+
+| Feature | What it does |
+|---|---|
+| Daily discovery | Searches GitHub once a day, one search per topic, for projects created in the last 90 days, pushed in the last 30, with 5 or more stars, a license and a description. Adds up to `per_day`, one per owner. |
+| Stars or a model | With no `router` the most starred candidates are picked. With one, a model scores each against `interests` and your own finds, and its reason is shown. |
+| Cards | Name, why it was picked, description, language, stars, last push, date added and tags, newest first. |
+| Filter and tags | A filter box and tag buttons narrow the list. |
+| New marker | A find this browser has not shown before is marked new. |
+| Delete | In the sidebar each card has a trashcan: press twice within 4 s to delete the find, and discovery never suggests it again. |
+| LAN view | The same page, read-only, at `http://<home assistant>:8091/`. Clear the port in the Network section to keep it to the sidebar. |
+| Light and dark | Dark by default; the toggle is kept per browser. |
+| Your own list | `links.json` in the add-on's config folder holds the finds; add entries by hand or with the command-line tool, and they stay beside discovery's picks. |
 
 ## Options
 
@@ -41,36 +60,16 @@ The finds list is `links.json` in the add-on's config folder, which the add-on m
 | `model` | empty | Optional. The model name; empty takes the first model the router lists. |
 | `interests` | empty | Optional. A few sentences about your setup, for the model. Empty uses the topics. |
 
-Discovery, the list file and the optional command-line tool are described in [DOCS.md](github_finds/DOCS.md).
+The page's footer and the add-on's log say what discovery does with the current options.
 
-## Development
+## Documentation
 
-| Path | What |
+| Topic | Where |
 |---|---|
-| `github_finds/` | The add-on: config, Dockerfile (builds the binary), AppArmor profile, docs. |
-| `github_finds/finds/src/lib.rs` | The link model, the rules an entry must pass, and the server's routes. |
-| `github_finds/finds/src/discover.rs` | Daily discovery: the search, candidate filter, the stars or model verdict, selection and merge. |
-| `github_finds/finds/src/main.rs` | `serve` with the daily discovery thread; `discover` for one run now; `add`, `list`, `remove` over SSH. |
-| `github_finds/finds/src/web/` | The page, embedded in the binary, with the shared airgap theme vendored in `airgap-theme/`. |
-| `tools/deploy.sh` | Copies the add-on to a host's `/local_apps` as a local add-on (`HA_SSH=user@host`). |
+| Discovery rules, routes, the list format, deleting, the command-line tool | [github_finds/DOCS.md](github_finds/DOCS.md) |
+| Changes by version | [github_finds/CHANGELOG.md](github_finds/CHANGELOG.md) |
+| Layout, gates and how to contribute | [docs/contributing.md](docs/contributing.md) |
 
-`add`, `list` and `remove` take the SSH host from `--host` or `GITHUB_FINDS_HOST`, with `--key`, `--ssh-port` and `--dir` or their variables; root on the host needs no sudo. The flags and variables are in the table under [Adding finds from a workstation](github_finds/DOCS.md#adding-finds-from-a-workstation).
+## License
 
-The theme is vendored from airgap-theme with `theme-sync copy github_finds/finds/src/web/airgap-theme`; `theme-sync check github_finds/finds/src/web/airgap-theme` confirms the copy matches the pinned version.
-
-Gates, from `github_finds/finds`:
-
-```
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo nextest run --locked
-cargo deny check
-node --test src/web/app.test.js
-theme-sync check src/web/airgap-theme
-```
-
-CI runs these, frenck's app linter, yamllint, hadolint and an image build for amd64 and aarch64 that starts the image and waits for its health check.
-
-## Licence
-
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
