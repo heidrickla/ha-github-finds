@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1
+
+- The page carries airgap-theme 1.3.1: light-mode cyan reaches 4.5:1 contrast, and in Home Assistant default mode card notes drop their letter-spacing and tiles their tinted gradient.
+
 ## 0.5.0
 
 - The theme toggle cycles dark, light and Home Assistant default (airgap-theme 1.3.0). Default shows the page in Home Assistant's colors and font, following your Home Assistant theme in the sidebar.
