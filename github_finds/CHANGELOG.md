@@ -4,6 +4,7 @@
 
 - The page carries airgap-theme 1.2.1, so an idle page costs no GPU work for its background motion.
 - The url crate is 2.5.9, which clears RUSTSEC-2026-0592.
+- The cookie crate is 0.18.3, which clears GHSA-8wcq-xq25-7fhm.
 - The README lists the requirements, a first-run check and every feature, with new screenshots; the layout and gates are in `docs/development.md`.
 
 ## 0.4.2
