@@ -68,7 +68,7 @@ The page's footer and the add-on's log say what discovery does with the current 
 |---|---|
 | Discovery rules, routes, the list format, deleting, the command-line tool | [github_finds/DOCS.md](github_finds/DOCS.md) |
 | Changes by version | [github_finds/CHANGELOG.md](github_finds/CHANGELOG.md) |
-| Layout, gates and how to contribute | [docs/contributing.md](docs/contributing.md) |
+| Layout, gates and how to contribute | [docs/development.md](docs/development.md) |
 
 ## License
 

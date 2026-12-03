@@ -1,4 +1,4 @@
-# Contributing
+# Development
 
 Issues and pull requests are welcome at https://github.com/heidrickla/ha-github-finds. Describe what you saw and what you expected; for discovery, include the run's line from the add-on's log.
 
