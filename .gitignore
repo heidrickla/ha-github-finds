@@ -1,2 +1,7 @@
 target/
 settings.local.json
+CLAUDE.md
+AGENTS.md
+/CONTRIBUTING.md
+.cursorrules
+.claude/
