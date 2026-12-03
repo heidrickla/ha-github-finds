@@ -2,7 +2,7 @@
 
 ## 0.4.2
 
-- The page wears the shared airgap theme (airgap-theme 1.0.0): the animated blueprint background, the console's panels, chips, badges and buttons, and the theme's light and dark toggle. Layout, filters and the trashcan work as before.
+- The page wears the shared airgap theme (airgap-theme 1.2.1): the animated blueprint background, the console's panels, chips, badges and buttons, and the theme's light and dark toggle. Layout, filters and the trashcan work as before.
 
 ## 0.4.1
 
