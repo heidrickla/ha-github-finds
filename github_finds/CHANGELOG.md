@@ -1,8 +1,14 @@
 # Changelog
 
+## 0.4.3
+
+- The page carries airgap-theme 1.2.1, so an idle page costs no GPU work for its background motion.
+- The url crate is 2.5.9, which clears RUSTSEC-2026-0592.
+- The README lists the requirements, a first-run check and every feature, with new screenshots; the layout and gates are in `docs/development.md`.
+
 ## 0.4.2
 
-- The page wears the shared airgap theme (airgap-theme 1.2.1): the animated blueprint background, the console's panels, chips, badges and buttons, and the theme's light and dark toggle. Layout, filters and the trashcan work as before.
+- The page wears the shared airgap theme (airgap-theme 1.0.0): the animated blueprint background, the console's panels, chips, badges and buttons, and the theme's light and dark toggle. Layout, filters and the trashcan work as before.
 
 ## 0.4.1
 
