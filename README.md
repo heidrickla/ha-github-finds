@@ -46,7 +46,7 @@ If no cards appear, the add-on's Log tab has one line per run saying what it sea
 | New marker | A find this browser has not shown before is marked new. |
 | Delete | In the sidebar each card has a trashcan: press twice within 4 s to delete the find, and discovery never suggests it again. |
 | LAN view | The same page, read-only, at `http://<home assistant>:8091/`. Clear the port in the Network section to keep it to the sidebar. |
-| Light and dark | Dark by default; the toggle is kept per browser. |
+| Theme | Dark by default; the toggle cycles dark, light and Home Assistant default, and the choice is kept per browser. |
 | Your own list | `links.json` in the add-on's config folder holds the finds; add entries by hand or with the command-line tool, and they stay beside discovery's picks. |
 
 ## Options

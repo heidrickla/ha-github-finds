@@ -1,0 +1,36 @@
+# The gates a change to ha-github-finds lands under: `ship land` runs each gate whose paths match a staged or
+# branch-changed file, and every gate without paths. They are the CI workflow's Rust steps and the page test from
+# docs/development.md; cargo runs at idle priority with two jobs. CI still runs every job after the push.
+
+# Whitespace errors in what the branch adds over the forge.
+[[gate]]
+name = "diff"
+command = ["git", "diff", "--check", "gitea/main...HEAD"]
+
+[[gate]]
+name = "fmt"
+command = ["nice", "-n", "19", "cargo", "fmt", "--manifest-path", "github_finds/finds/Cargo.toml", "--check"]
+paths = ["github_finds/finds/**"]
+
+[[gate]]
+name = "clippy"
+command = ["nice", "-n", "19", "cargo", "clippy", "--manifest-path", "github_finds/finds/Cargo.toml", "--locked", "--all-targets", "--", "-D", "warnings"]
+env = { CARGO_BUILD_JOBS = "2" }
+paths = ["github_finds/finds/**"]
+
+[[gate]]
+name = "test"
+command = ["nice", "-n", "19", "cargo", "nextest", "run", "--manifest-path", "github_finds/finds/Cargo.toml", "--locked", "--no-fail-fast"]
+env = { CARGO_BUILD_JOBS = "2" }
+paths = ["github_finds/finds/**"]
+
+[[gate]]
+name = "deny"
+command = ["nice", "-n", "19", "cargo", "deny", "--manifest-path", "github_finds/finds/Cargo.toml", "check"]
+paths = ["github_finds/finds/Cargo.toml", "github_finds/finds/Cargo.lock", "github_finds/finds/deny.toml"]
+
+# The page's script and its links to the vendored theme.
+[[gate]]
+name = "page"
+command = ["node", "--test", "github_finds/finds/src/web/app.test.js"]
+paths = ["github_finds/finds/src/web/**"]

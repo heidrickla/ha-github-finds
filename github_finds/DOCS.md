@@ -14,7 +14,7 @@ The page's footer and the add-on's log say what discovery does with the current 
 
 | Path | Content |
 |---|---|
-| `/` | The page: a filter box, tag buttons, a theme toggle (dark by default, the choice kept in the browser). A find this browser has not shown before is marked new. In the sidebar each card has a trashcan that deletes the find. |
+| `/` | The page: a filter box, tag buttons, a theme toggle that cycles dark, light and Home Assistant default (dark by default, the choice kept in the browser). A find this browser has not shown before is marked new. In the sidebar each card has a trashcan that deletes the find. |
 | `/links.json` | `{"links": [...], "left_out": [...], "discovery": "...", "can_remove": true}`: the valid finds, a note for each entry of the file that was left out, the sentence saying what discovery does, and whether this page may delete finds (true only through the sidebar). |
 | `POST /remove` | `{"url": "..."}`, the url as in the list: deletes that find. Accepted only from Home Assistant's ingress proxy; 200 with the count left, 404 for a url not in the list, 400 for a body that is not that JSON, 403 from anywhere else. |
 | `/healthz` | `ok`, for Docker's health check. |

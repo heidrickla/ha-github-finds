@@ -7,8 +7,9 @@
 .hero h1 { font-size: clamp(18px, 2.4vw, 26px); letter-spacing: .14em; line-height: 1.2; }
 .tagline { margin: var(--sp-2) 0 0; font-size: var(--fs-md); }
 .count { display: grid; min-width: 145px; }
-.count strong { font: 600 var(--fs-kpi) var(--mono); line-height: 1; font-variant-numeric: tabular-nums; }
-.count span { font: var(--fs-sm) var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+/* .stat .v and .stat .meta from the theme; Home Assistant default mode drops the mono caps. */
+.count .v { line-height: 1; }
+.count .meta { margin-top: 0; font-size: var(--fs-sm); letter-spacing: .12em; text-transform: uppercase; }
 .section-label { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
 .section-label h2 { margin: 0; font: 600 var(--fs-sm) var(--mono); letter-spacing: .2em; text-transform: uppercase; color: var(--dim); }
 .section-label span { font-size: var(--fs-md); color: var(--faint); }
@@ -29,4 +30,4 @@ footer { padding: var(--sp-4) 0 var(--sp-5); font-size: var(--fs-md); }
 footer .error { margin: 6px 0 0; }
 .empty { padding: var(--sp-5) 0; grid-column: 1 / -1; }
 @media (max-width: 760px) { .hero { padding: var(--sp-4); flex-direction: column; align-items: flex-start; } }
-@media (max-width: 480px) { .controls { justify-content: stretch; } .count strong { font-size: 28px; } }
+@media (max-width: 480px) { .controls { justify-content: stretch; } .count .v { font-size: 28px; } }

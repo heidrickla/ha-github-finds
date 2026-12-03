@@ -65,6 +65,9 @@ test("the page links the vendored airgap theme ahead of its own styles", () => {
   assert.ok(html.indexOf('href="airgap-theme/theme.css"') >= 0);
   assert.ok(html.indexOf('href="airgap-theme/theme.css"') < html.indexOf('href="style.css"'));
   assert.ok(html.includes('src="airgap-theme/theme.js"') && html.includes("data-theme-toggle"));
+  // A text-only toggle, which theme.js labels with the next mode of its dark, light, default cycle.
+  assert.match(html, /<button id="theme"[^>]*data-theme-toggle>Light theme<\/button>/);
+  assert.ok(read("airgap-theme/theme.js").includes('MODES = ["dark", "light", "default"]'));
   for (const name of ["theme.css", "theme.js"]) {
     assert.ok(read(`airgap-theme/${name}`).startsWith("/* airgap-theme 1."), name);
   }

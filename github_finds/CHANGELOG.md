@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.0
+
+- The theme toggle cycles dark, light and Home Assistant default (airgap-theme 1.3.0). Default shows the page in Home Assistant's colors and font, following your Home Assistant theme in the sidebar.
+
 ## 0.4.3
 
 - The page carries airgap-theme 1.2.1, so an idle page costs no GPU work for its background motion.
