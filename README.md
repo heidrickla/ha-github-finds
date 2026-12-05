@@ -23,7 +23,7 @@ Or add `https://github.com/heidrickla/ha-github-finds` in Settings > Add-ons > A
 2. About two minutes after the start the first search runs: one GitHub search per topic, 7 s apart.
 3. Reload the page. Up to three new projects appear as cards, and the footer reads: "Daily discovery adds the most starred new projects. Set a router in the add-on's options to have a model judge them instead."
 
-If no cards appear, the add-on's Log tab has one line per run saying what it searched, judged and added, or why it stopped.
+If no cards appear, the add-on's Log tab has one line per run saying what it searched, judged and added, or why it stopped. Discovery pauses when its saved state is unreadable and keeps that file available for recovery.
 
 ## Requirements
 
@@ -47,7 +47,7 @@ If no cards appear, the add-on's Log tab has one line per run saying what it sea
 | Delete | In the sidebar each card has a trashcan: press twice within 4 s to delete the find, and discovery never suggests it again. |
 | LAN view | The same page, read-only, at `http://<home assistant>:8091/`. Clear the port in the Network section to keep it to the sidebar. |
 | Theme | Dark by default; the toggle cycles dark, light and Home Assistant default, and the choice is kept per browser. |
-| Your own list | `links.json` in the add-on's config folder holds the finds; add entries by hand or with the command-line tool, and they stay beside discovery's picks. |
+| Your own list | `links.json` in the add-on's config folder holds the finds. Add entries by hand or with the command-line tool and they stay beside discovery's picks. The page, discovery and the command-line tool serialize their changes. |
 
 ## Options
 

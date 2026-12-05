@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.2
+
+GitHub release covering the changes since the 0.4.0 tag. The historical build notes below give the detailed changes.
+
+- Keep deleted finds out of suggestions when the discovery state is unreadable. Leave the damaged file in place and pause discovery.
+- Serialize page, discovery and command-line changes to the saved list and state. Replace each file whole when writing it.
+- Keep the page and health check responsive while a deletion request waits. Keep an armed trashcan armed while the filter or tags change.
+- Offer dark, light and Home Assistant default themes, with updated light-mode contrast.
+- Update the locked `url` and `cookie` dependencies. Refresh screenshots, requirements and the first-run guide.
+
 ## 0.5.1
 
 - The page carries airgap-theme 1.3.1: light-mode cyan reaches 4.5:1 contrast, and in Home Assistant default mode card notes drop their letter-spacing and tiles their tinted gradient.
