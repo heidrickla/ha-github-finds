@@ -4,7 +4,7 @@ A Home Assistant add-on that finds new GitHub projects for your setup once a day
 
 ![GitHub Finds in dark mode: six example finds, two marked new, each with a trashcan](docs/images/finds.png)
 
-The screenshots use illustrative example projects in a local `serve` session. More views: [filtered by a tag](docs/images/finds-filtered.png) and [the phone layout](docs/images/finds-mobile.png).
+The screenshots show the app's page with six sample projects served by a local fixture. More views: [filtered by a tag](docs/images/finds-filtered.png) and [the phone layout](docs/images/finds-mobile.png).
 
 ## Install
 
