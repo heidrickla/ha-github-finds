@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.5.3
+
+- Update the locked `serde_json` dependency to 1.0.157.
+- Refresh the desktop, filtered and mobile previews.
+
 ## 0.5.2
 
 GitHub release covering the changes since the 0.4.0 tag. The historical build notes below give the detailed changes.
